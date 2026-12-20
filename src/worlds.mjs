@@ -56,7 +56,8 @@ function research(w, lang, asset) {
     .map((p) => {
       const byline = [...authors]
       if (p.demo) [byline[0], byline[1]] = [byline[1], byline[0]]
-      return `<li class="bib-entry" id="paper-${p.record}"><div class="bib-meta"><time datetime="${p.date}">${date.format(new Date(p.date))}</time><span>${p.venue}</span></div><div><h3 lang="en"><a href="https://doi.org/${p.doi}">${p.title}</a></h3><p>${byline.join(', ')}</p><div class="references">${link('https://doi.org/' + p.doi, 'DOI ' + p.doi)}${link('https://www.eurecom.fr/' + lang + '/publication/' + p.record, w.record)}${p.pdf ? link(asset(paperPath(p.pdf)), w.pdf) : ''}</div></div></li>`
+      const pdf = p.pdfUrl ?? (p.pdf && asset(paperPath(p.pdf)))
+      return `<li class="bib-entry" id="paper-${p.record}"><div class="bib-meta"><time datetime="${p.date}">${date.format(new Date(p.date))}</time><span>${p.venue}</span></div><div><h3 lang="en"><a href="https://doi.org/${p.doi}">${p.title}</a></h3><p>${byline.join(', ')}</p><div class="references">${link('https://doi.org/' + p.doi, 'DOI ' + p.doi)}${link('https://www.eurecom.fr/' + lang + '/publication/' + p.record, w.record)}${pdf ? link(pdf, w.pdf) : ''}</div></div></li>`
     })
     .join('')
   return `<section class="shell bibliography"><h2 class="reading-title">${w.publications}</h2><ol>${items}</ol><p class="footnote">${w.equal}</p></section><section class="shell afterword"><h2>${w.method}</h2><div><p>${w.methodText}</p>${link(playlistPrototype, w.prototype)}</div></section>`

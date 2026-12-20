@@ -5,6 +5,7 @@ export const papers = [
     venue: 'ACM Transactions on Recommender Systems',
     date: '2026-11-06',
     doi: '10.1145/3859880',
+    pdfUrl: 'https://dl.acm.org/doi/pdf/10.1145/3859880',
     record: 9010,
   },
   {
